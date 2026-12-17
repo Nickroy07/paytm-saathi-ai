@@ -4,7 +4,11 @@ HackMantra · Nikhil Mahale and Arohi Tyagi
 
 An independent hackathon prototype for adults practising their first UPI purchase. It has no affiliation with Paytm, uses fictional scenarios and moves no money. The project builds on our earlier Pehla Scan practice flow.
 
-[Open the GitHub Pages demo](https://nickroy07.github.io/paytm-saathi-ai/)
+**[Try the live demo](https://nickroy07.github.io/paytm-saathi-ai/)** · **[Compare two answers](https://nickroy07.github.io/paytm-saathi-ai/#compare)**
+
+Two people stop the same ₹500 refund call. One has never set a PIN. The other understands that receiving money never requires one. Saathi asks a different question for each reason.
+
+The comparison view runs the same classifier and rules as the main exercise. Choose either example to continue the corresponding lesson.
 
 ## Open the demo
 
@@ -33,12 +37,12 @@ Choose Hinglish, Hindi or Marathi in the top right. Use the reset arrow for a ne
 - page.html contains the interface, CSS and insertion point.
 - coach.js contains fictional training phrases, feature extraction, classifier, baseline and hybrid question selection.
 - lesson.js contains trilingual practice and fixed feedback.
-- app.js handles the local session, remedial routing, speech and per-answer route comparison.
+- comparison.js runs both example answers through the local model in a comparison dialog.\n- app.js handles the local session, remedial routing, speech and per-answer route comparison.
 - build.js assembles the standalone HTML with Node.js. No npm dependencies.
 - test.js exercises 48 authored development prompts and checks safety boundaries. results.txt records the run.
 - check.py exercises the local demo in Chromium using Playwright. Install Playwright and its Chromium build or set CHROMIUM_PATH to a compatible executable. Set SHOTS=1 to take screenshots in the parent folder.
 
-GitHub Pages publishes the docs directory on main. After editing the source, rebuild and commit docs/index.html together with the changes. The build regenerates the script hash in the content security policy.
+GitHub Pages serves index.html from the root of the gh-pages branch. After editing the source, rebuild and commit docs/index.html on main. Publish the same generated file as index.html in the root of gh-pages, keeping its .nojekyll marker. The build regenerates the script hash in the content security policy.
 
 Run these commands from the repository root.
 

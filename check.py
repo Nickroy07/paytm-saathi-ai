@@ -23,6 +23,11 @@ if __name__=="__main__":
    shot('home')
    for lang in range(3):
     t.select_option('#lang',str(lang))
+    for ix,expected in enumerate(['access','direction']):
+     tap('#compare');check()
+     tap('[data-path="'+str(ix)+'"]')
+     assert t.evaluate('order[0]')==expected
+     tap('#reset')
     for i,route in enumerate(['access','direction','unsure']):
      check();click(0)
      if i==0 and lang==0:shot('why')

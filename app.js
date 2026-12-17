@@ -17,7 +17,11 @@ const tx=(key,i=lang)=>tr(copy[key],i);
 const alt=()=>lang===2?'mr-IN':'hi-IN';
 const activeTask=()=>tasks[order[pos]];
 const paths=()=>firstTap?examplesNext:examplesStop;
-function scene(name,head,body){return '<section class="scene"><div class="person"><span class="icon">'+icon(name)+'</span>'+head+'</div><strong>'+body+'</strong></section>'}
+function scene(name,head,body){
+ const phone=name==='phone';
+ const wave=phone?'<span class="wave" aria-hidden="true">'+[4,10,6,15,23,12,5,11,19,9,14,6,3].map((h,i)=>'<i style="height:'+h+'px;animation-delay:-'+(i*83)+'ms"></i>').join('')+'</span>':'';
+ return '<section class="scene'+(phone?' call':'')+'"><div class="person"><span class="icon">'+icon(name)+'</span>'+head+wave+'</div><strong>'+body+'</strong></section>'
+}
 function buttons(arr,index){return '<div class="choices">'+arr.map((s,i)=>'<button class="choice '+(selected===null?'':i===index?'correct':i===selected?'chosen':'')+'" data-i="'+i+'" '+(selected===null?'':'disabled')+'><span class="letter">'+(selected!==null&&i===index?icon('check'):String.fromCharCode(i+65))+'</span>'+tr(s)+'</button>').join('')+'</div>'}
 const go=(key='go')=>'<button id="go" class="cta">'+tx(key)+icon('arrow')+'</button>';
 function title(task){return task[5]||stage===4?(stage===2?tx('guide'):stage===3?tx('shop'):tx('independent')):tx('tryagain')}
@@ -130,7 +134,7 @@ function render(focus=true){
  $('reset').innerHTML=icon('replay')+'<span> '+tx('reset')+'</span>';$('reset').setAttribute('aria-label',tx('reset'));
  $('mode').innerHTML=icon('shield')+tx('practice');
  $('side').innerHTML='<div class="eyebrow">'+(stage+1)+' / 6 &nbsp; · &nbsp; '+tr(phases[stage])+'</div><div id="progress">'+phases.map((_,i)=>'<span class="'+(i<=stage?'on':'')+'"></span>').join('')+'</div><h2>'+tx('intro')+'</h2><p>'+tx('desc')+'</p><ol>'+phases.map((s,i)=>'<li class="'+(i===stage?'on':i<stage?'past':'')+'"><span>'+(i<stage?icon('check'):i+1)+'</span>'+tr(s)+'</li>').join('')+'</ol><div class="safety">'+icon('shield')+tx('privacy')+'</div>';
- $('panel').innerHTML=body();
+ $('panel').innerHTML=body();compareTriggers();
  document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>choose(+b.dataset.i));
  if(stage===1){
   $('txt').oninput=e=>{if(!e.isComposing)update(e.target.value)};
@@ -148,4 +152,4 @@ function reset(){trace=null;stage=firstTap=pos=scoreFinal=0;order=[];selected=nu
 $('lang').onchange=e=>{lang=+e.target.value;render(false)};
 $('reset').onclick=reset;$('listen').onclick=read;
 window.addEventListener('pagehide',stopAudio);
-window.speechSynthesis?.getVoices();render(false);
+window.speechSynthesis?.getVoices();setupComparison();render(false);openFromLink();

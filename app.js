@@ -152,4 +152,5 @@ function reset(){trace=null;stage=firstTap=pos=scoreFinal=0;order=[];selected=nu
 $('lang').onchange=e=>{lang=+e.target.value;render(false)};
 $('reset').onclick=reset;$('listen').onclick=read;
 window.addEventListener('pagehide',stopAudio);
+$('movie').hidden=location.protocol!=='https:';
 window.speechSynthesis?.getVoices();setupComparison();render(false);openFromLink();

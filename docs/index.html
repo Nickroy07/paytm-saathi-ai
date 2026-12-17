@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fhXxaLhKg5JyTMUsIMpCBEKLI1N2XnvjlQl1uL8wkbc='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ErmpNlv/uHvvJqUK/PvA8sYbj0w0JyqL4xsQmLMSZqw='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Paytm Saathi AI · UPI practice by HackMantra</title>
 <meta name="description" content="Practise UPI payments in Hinglish, Hindi and Marathi. Try a fake refund, check a shop bill and learn how to handle a pending payment. Independent simulation by HackMantra.">
 <meta name="theme-color" content="#102e59">
@@ -138,6 +138,7 @@ summary{cursor:pointer;font-weight:700;color:#194f8a;padding:5px}
  .pair strong{font-size:17px;margin-bottom:5px}#compare{font-size:14px}.wave{gap:2px}
 }
 @media(max-width:380px){.wave{display:none}}
+#movie{font-weight:700;color:#05529d;text-underline-offset:4px}#movie:not([hidden]){display:inline-block;padding:7px 0}
 </style>
 </head>
 <body>
@@ -152,7 +153,7 @@ summary{cursor:pointer;font-weight:700;color:#194f8a;padding:5px}
 <div class="row"><div class="pill" id="mode"></div><button class="listen" id="listen"></button></div>
 <div id="speechmsg" role="status"></div><div id="panel"></div><button id="compare" hidden aria-haspopup="dialog"></button>
 </main></div>
-<footer class="foot"><div>Nikhil Mahale &amp; Arohi Tyagi</div><div>Independent demo by HackMantra &nbsp; · &nbsp; No live payments</div></footer>
+<footer class="foot"><div>Nikhil Mahale &amp; Arohi Tyagi</div><a id="movie" href="./demo.html" hidden>Watch the 61s demo ↗</a><div>Independent demo by HackMantra &nbsp; · &nbsp; No live payments</div></footer>
 </div>
 <dialog id="comparison" aria-labelledby="pairTitle"></dialog>
 <script>// Fitting uses only fictional multilingual practice answers. No external service.
@@ -475,6 +476,7 @@ function reset(){trace=null;stage=firstTap=pos=scoreFinal=0;order=[];selected=nu
 $('lang').onchange=e=>{lang=+e.target.value;render(false)};
 $('reset').onclick=reset;$('listen').onclick=read;
 window.addEventListener('pagehide',stopAudio);
+$('movie').hidden=location.protocol!=='https:';
 window.speechSynthesis?.getVoices();setupComparison();render(false);openFromLink();
 </script>
 </body></html>

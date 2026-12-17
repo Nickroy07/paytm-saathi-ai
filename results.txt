@@ -1,0 +1,9 @@
+Authored training phrases 132
+roman rules { total: 24, matched: 23, abstain: 1, wrongRoute: 0 }
+Wrong route i would receive money => direction
+roman predict { total: 24, matched: 21, abstain: 2, wrongRoute: 1 }
+Wrong route i would receive money => direction
+roman route { total: 24, matched: 23, abstain: 0, wrongRoute: 1 }
+devanagari rules { total: 24, matched: 18, abstain: 6, wrongRoute: 0 }
+devanagari predict { total: 24, matched: 19, abstain: 5, wrongRoute: 0 }
+devanagari route { total: 24, matched: 22, abstain: 2, wrongRoute: 0 }

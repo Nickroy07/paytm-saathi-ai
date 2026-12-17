@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-HLdAYb5BO8WGx1TXBbEWXxsP7X5f7gR3Teha2hOsCps='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Paytm Saathi AI · UPI practice by HackMantra</title>
+<meta name="description" content="Practise UPI payments in Hinglish, Hindi and Marathi. Try a fake refund, check a shop bill and learn how to handle a pending payment. Independent simulation by HackMantra.">
+<meta name="theme-color" content="#102e59">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Paytm Saathi AI · UPI practice by HackMantra">
+<meta property="og:description" content="Practise your first UPI payment without spending money. A multilingual hackathon demo.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2044%2044%22%20aria-hidden%3D%22true%22%3E%3Crect%20rx%3D%2214%22%20width%3D%2244%22%20height%3D%2244%22%20fill%3D%22%23062e60%22/%3E%3Cpath%20d%3D%22M8%2013a4%204%200%200%201%204-4h15a4%204%200%200%201%204%204v9a4%204%200%200%201-4%204H16l-7%205v-6z%22%20fill%3D%22%2349dbea%22/%3E%3Cpath%20d%3D%22M17%2020a4%204%200%200%201%204-4h11a4%204%200%200%201%204%204v14l-6-4h-9a4%204%200%200%201-4-4z%22%20fill%3D%22white%22/%3E%3Cpath%20d%3D%22m22%2023%203%203%206-6%22%20stroke%3D%22%2305529d%22%20stroke-width%3D%222.4%22/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102952;--body:#445d79;--blue:#0056bf;--aqua:#10bdd6;--tint:#edf7ff;--edge:#d7e4ef;--green:#006c59}
+body{margin:0;background:#f3f8fb;color:var(--ink);font:17px/1.5 "Segoe UI","Noto Sans Devanagari",Arial,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button,select{cursor:pointer;font-weight:650;min-height:46px;border:1.5px solid var(--edge);border-radius:14px;background:white;padding:10px 17px;transition:background .16s,border-color .16s}
+button:not(:disabled):hover,select:hover{background:#eff8ff;border-color:#70b9f9}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #008bbb;outline-offset:3px}
+button:disabled{cursor:default}
+svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex-shrink:0}
+nav{background:white;border-bottom:1px solid var(--edge)}
+.navrow,.foot,.row,.cta,.brand,.listen,.pill,.person,.flex{display:flex;align-items:center;gap:10px}
+.navrow,.foot,.row{justify-content:space-between}
+.wrap{max-width:1100px;margin:auto;padding:0 25px}
+.navrow{min-height:84px}
+.brand{font-size:24px;font-weight:800;letter-spacing:-1px}
+.brand .byline{display:block;color:#486280;font-size:10px;letter-spacing:1.15px;line-height:1.1;font-weight:700}.brand b{color:#046998}.brand svg{height:43px;width:43px;stroke:none}
+#lang,.listen,#reset{font-size:15px;color:#005293}
+#lang{max-width:155px;padding:8px 10px}#reset{border:none}
+.grid{display:grid;grid-template-columns:310px minmax(0,1fr);gap:28px;align-items:start;padding-top:42px;padding-bottom:30px}
+.side,.main{border-radius:26px}
+.side{position:relative;overflow:hidden;background:#102e59;color:white;padding:29px 25px}
+.side:after{content:"";position:absolute;pointer-events:none;width:250px;height:250px;border-radius:50%;border:1px solid #1e5279;box-shadow:0 0 0 22px #12365f,0 0 0 23px #1e5279;right:-120px;top:-155px}
+.side>*{position:relative;z-index:1}
+.eyebrow,.pill{font-weight:750;font-size:13px;color:#86ebf7;letter-spacing:.7px}
+.side h2{margin:14px 0 6px;font-size:28px;line-height:1.23;letter-spacing:-.65px}
+p{margin:6px 0;color:var(--body)}
+.side p{font-size:16px;color:#d3e6fc}
+ol{list-style:none;padding:0;margin:27px 0}
+li{display:flex;gap:11px;align-items:center;color:#c9dcf2;margin:16px 0;font-size:16px}
+li span,.letter{display:grid;place-items:center;width:31px;height:31px;border:1px solid #7294b0;border-radius:50%;font-size:14px;flex-shrink:0}
+li.on{font-weight:700;color:white}
+li.on span,li.past span{color:#143257;background:#72e8f4;border-color:#72e8f4}
+li.past svg{width:18px}
+.safety{border-top:1px solid #39577a;display:flex;align-items:flex-start;gap:10px;padding-top:17px;color:#d3e6fc;font-size:15px}
+.safety svg{color:#72e8f4}
+.main{background:white;border:1px solid #dbe8f2;box-shadow:0 8px 34px #102c5109;padding:28px 35px 34px;min-height:494px}
+.pill{background:#e5f7f6;color:#006658;border-radius:10px;padding:6px 10px;letter-spacing:0;font-size:14px;gap:6px}
+.pill svg{width:18px}.listen{background:white;border:1px solid #cbdde9;padding:8px 12px}
+h1{font-size:clamp(25px,2.5vw,33px);line-height:1.25;letter-spacing:-.65px;margin:24px 0 10px}
+h1:focus{outline:0}
+html:not([lang="hi-Latn"]) h1,html:not([lang="hi-Latn"]) h2{letter-spacing:0;line-height:1.4}
+.scene{background:#f3f8fc;border-radius:17px;padding:18px 21px;margin:21px 0 19px;border:1px solid #dce9f4}
+.person{font-size:15px;color:var(--body);font-weight:650}
+.icon{display:grid;place-items:center;border-radius:12px;width:37px;height:37px;background:#d8edff;color:#075cb1;flex-shrink:0}
+.scene strong{display:block;font-size:21px;line-height:1.45;letter-spacing:-.15px;margin:12px 0 1px}
+h3{font-size:18px;margin:18px 0 12px}
+.choices{display:grid;gap:11px}
+.choice,.cta{display:flex;align-items:center;text-align:left;gap:13px;min-height:56px;padding:13px 16px}
+.letter{font-size:14px;font-weight:700;background:var(--tint);border:none;color:#1d5791}
+.choice.correct{background:#edfaf5;border-color:#43b89a;color:#006756}
+.choice.chosen{background:#fff6ea;border-color:#c68848;color:#874409}
+.choice:disabled:not(.correct,.chosen){color:var(--body)}
+.cta{width:100%;justify-content:center;margin-top:18px;background:var(--blue);color:white;border:1px solid var(--blue)}
+.cta:not(:disabled):hover{background:#003d90}
+.cta:disabled{background:#e4edf5;color:#415973;border-color:#dce8f4}
+textarea{width:100%;border-radius:14px;border:1.5px solid #b5cadd;margin:15px 0 4px;padding:13px;resize:vertical;font-size:18px;display:block}
+.chip{font-size:16px;text-align:left;font-weight:500;color:#174975;padding:10px 14px}
+.samples{display:flex;gap:8px;flex-wrap:wrap}
+.small{font-size:14px;color:var(--body)}
+#alert:empty,#speechmsg:empty{display:none}
+#alert,#speechmsg{color:#884208;font-size:15px;margin-top:10px}
+.note{margin:18px 0 0;color:var(--green);background:#eaf8f5;padding:16px 18px;border-radius:14px}
+.note p{color:inherit}.note.warn{color:#7d440b;background:#fff6e6}
+.tag{display:inline-block;font-size:14px;color:#095491;font-weight:700;margin:18px 0 -7px}
+#mic{margin-top:10px;display:flex;align-items:center;gap:7px;font-size:15px}
+#mic[hidden]{display:none}
+.foot{border-top:1px solid var(--edge);color:#4e6682;padding:20px 0;font-size:14px}
+#progress{display:none}
+.whyrow{display:grid;grid-template-columns:70px 1fr;gap:6px;font-size:15px;padding:9px;border-bottom:1px solid var(--edge)}.whyrow:last-child{color:#006456;background:#e8f7f4;border:none}details{margin:22px 0 0;padding-top:17px;border-top:1px solid var(--edge);font-size:15px}
+summary{cursor:pointer;font-weight:700;color:#194f8a;padding:5px}
+@media(max-width:845px){
+ .grid{grid-template-columns:minmax(0,1fr);gap:15px;padding-top:22px;padding-bottom:20px}
+ .side{padding:18px 20px;border-radius:17px}.side p,.side h2,ol{display:none}
+ #progress{display:flex;gap:5px;margin-top:10px}
+ #progress span{background:#426183;height:5px;border-radius:8px;flex:1}#progress .on{background:#72e8f4}
+ .safety{border:0;padding:0;margin-top:10px;align-items:center}.safety svg{width:18px}
+ .main{min-height:auto}.wrap{max-width:710px}
+}
+@media(max-width:560px){
+ .wrap{padding:0 13px}.brand{font-size:19px;gap:6px;letter-spacing:-.8px}.brand svg{height:32px;width:32px}
+ .navrow{min-height:67px;gap:3px}
+ .navrow .flex{gap:5px}#reset{padding:7px}#reset span{display:none}
+ #lang{max-width:102px;padding:6px;font-size:14px}#reset svg{width:20px}
+ .grid{padding-top:14px;gap:12px}.side{padding:12px 16px}
+ .safety{font-size:14px;line-height:1.35;gap:6px}
+ .main{padding:16px 16px 22px;border-radius:18px}
+ .scene{padding:15px;margin:15px 0}.scene strong{font-size:19px}
+ .choice{padding:11px;gap:10px;font-size:17px}
+ .pill{font-size:13px;padding:6px 8px}.listen{font-size:14px;padding:8px 10px}
+ .foot{font-size:12px;display:block}.foot div+div{margin-top:4px}
+ h1{margin-top:17px}.small{font-size:14px}.eyebrow{font-size:13px}
+ .chip{width:100%}
+}
+@media(max-width:370px){.brand{font-size:17px}.brand svg{width:26px}#lang{max-width:84px}.wrap{padding:0 9px}.main{padding:13px}.pill svg{display:none}.row{gap:4px}}
+</style>
+</head>
+<body>
+<noscript><p style="text-align:center;padding:16px">Enable JavaScript to run this independent UPI practice demo. No money moves here.</p></noscript>
+<nav><div class="wrap navrow"><div class="brand">
+<svg viewBox="0 0 44 44" aria-hidden="true"><rect rx="14" width="44" height="44" fill="#062e60"/><path d="M8 13a4 4 0 0 1 4-4h15a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4H16l-7 5v-6z" fill="#49dbea"/><path d="M17 20a4 4 0 0 1 4-4h11a4 4 0 0 1 4 4v14l-6-4h-9a4 4 0 0 1-4-4z" fill="white"/><path d="m22 23 3 3 6-6" stroke="#05529d" stroke-width="2.4"/></svg>
+<span>Paytm <b>Saathi AI</b><small class="byline">HACKMANTRA DEMO</small></span></div>
+<div class="flex"><select id="lang" aria-label="Language / भाषा"><option value="0">Hinglish</option><option value="1">हिन्दी</option><option value="2">मराठी</option></select><button id="reset"></button></div></div></nav>
+<div class="wrap">
+<div class="grid"><aside class="side" id="side"></aside>
+<main class="main">
+<div class="row"><div class="pill" id="mode"></div><button class="listen" id="listen"></button></div>
+<div id="speechmsg" role="status"></div><div id="panel"></div>
+</main></div>
+<footer class="foot"><div>Nikhil Mahale &amp; Arohi Tyagi</div><div>Independent demo by HackMantra &nbsp; · &nbsp; No live payments</div></footer>
+</div>
+<script>// Fitting uses only fictional multilingual practice answers. No external service.
+const examples={
+ access:'pin yaad nahi|mujhe pin pata nahi|pin bhool gayi|pin nahi hai|mera pin bana nahi|pin set nahi kiya|pin mil nahi raha|password yaad nahi hai|abhi pin bhul gaya|mujhe pin aata nahi|forgot my pin|i do not have my pin|i forgot the pin|i cant remember my pin|pin bhool gaya hu|pin nahi pata|pin bhul gayi hu|pin malum nahi|pin nahi banaya hai|pin bhool gya|i lost my pin|mera pin ab tak bana hi nahi|pin yaad ni aara|pin banaya hi nai|pin yaad nhi aa rha|mujhe apna pin yaad nahi|पिन याद नहीं है|मैं पिन भूल गई|पिन बनाया नहीं|अभी तक पिन नहीं बनाया|पिन सेट नहीं है|मुझे पिन नहीं पता|पिन भूल गया हूँ|पिन आठवत नाही|मी पिन विसरले|माझा पिन तयार नाही|मी पिन विसरलो|पिन माहीत नाही|पिन लक्षात नाही|मला पिन माहित नाही',
+ direction:'refund ke liye pin nahi chahiye|paise lene ke liye pin nahi dalna|paise lene me pin nahi lagta|receive karne ko pin nahi lagta|refund lene ke liye pin ki zarurat nahi|paise aane ko pin nahi chahiye|no pin for refund|i never need pin to receive money|no pin needed to get money|refund me pin nahi lagta|pin nahi chahiye paise lene ke liye|pin dalungi to paise jayenge|isse paisa katega|paise kat jayenge|payment bahar jayegi|i would be paying|pin se paise jayenge|isse mere paise jayenge|it will debit my account|receive karne ke liye pin ki jarurat nahi hai|refund ko pin ki zaroorat nahi hoti|receive karne me pin thodi lagta hai|ye to debit karega|paise account se nikal jayenge|no pin required for incoming money|pin daalne pe paisa chala jaega|पैसे लेने के लिए पिन नहीं चाहिए|रिफंड पाने के लिए पिन नहीं लगता|मुझे पैसे मिलेंगे तो पिन क्यों दूँ|इससे मेरे पैसे कट जाएंगे|पैसे भेजे जाएंगे|पैसे पाने के लिए पिन नहीं देना पड़ता|रिफंड के लिए पिन नहीं चाहिए|पैसे घेण्यासाठी पिन लागत नाही|पैसे मिळवायला पिन नको|पैसे माझ्या खात्यातून जातील|परतावा घ्यायला पिन लागत नाही|पैसे मिळवण्यासाठी पिनची गरज नाही|माझे पैसे कापले जातील|पैसे मिळायला पिन लागत नाही',
+ unsure:'darr lag raha hai|pata nahi|samajh nahi aaya|mujhe nahi malum|main sure nahi hu|not sure|maybe|pin|refund|i dont know|mujhe nahi pata|pin kyun|aise hi|pin dalna hai|pin dalunga|pin daal ke paise milenge|refund ke liye pin chahiye|pin lagta hai|paise milenge|pin dena padega|paise receive ho jayenge|i need pin for refund|i will get my money|pin dalne se refund milega|paise lene ke liye pin chahiye|network nahi hai|balance nahi hai|abhi nahi|paise aayenge|pin daalna padega refund ke liye|mujhe refund mil jayega|have to enter pin to receive my refund|i need the pin to receive|bina pin ke refund nahi milega|paise nahi katne wale|i want my refund|पैसे लेने के लिए पिन चाहिए|पता नहीं|डर लग रहा है|पैसे मिलेंगे|मुझे नहीं पता|शायद पिन लगता है|पिन डालूँ तो पैसे मिलेंगे|रिफंड लेने के लिए पिन लगता है|पैसे घेण्यासाठी पिन लागतो|पैसे मिळतील|परतावा मिळेल|समजत नाही|भीती वाटते|माहीत नाही|पिन टाकावा लागेल|रिफंड मिळायला पिन लागतो'
+};
+function features(t){
+ const w=t.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\s]/gu,' ').replace(/\b(?:nai|nhi|nahin|nahee)\b/g,'nahi').replace(/\b(?:daal|dal)ne\b/g,'dalne').replace(/\b(?:bhul|bhool)\b/g,'bhool').replace(/\bpin\b/g,()=>/[\u0900-\u097F]/.test(t)?'पिन':'pin').trim().split(/\s+/),f=new Map();
+ const add=(k,v)=>f.set(k,(f.get(k)||0)+v);
+ w.forEach((s,i)=>{add('w'+s,1);if(i)add(w[i-1]+' '+s,1.5);
+ const z='^'+s+'$';for(let j=0;j<z.length-2;j++)add('c'+z.slice(j,j+3),.46)});
+ const m=Math.hypot(...f.values());return [...f].map(([k,v])=>[k,v/m]);
+}
+const labels=Object.keys(examples),weights=new Map();
+const data=labels.flatMap((l,i)=>examples[l].split('|').map(x=>[features(x),i]));
+function score(row){
+ const logits=[0,0,0];
+ for(const [k,v]of row){const a=weights.get(k);if(a)a.forEach((w,j)=>logits[j]+=v*w)}
+ const e=logits.map(Math.exp),sum=e.reduce((a,b)=>a+b);
+ return e.map(z=>z/sum);
+}
+for(let epoch=0;epoch<40;epoch++){
+ for(let i=0;i<data.length;i++){
+  const [row,y]=data[(i+13*epoch)%data.length],p=score(row);
+  for(const [k,v]of row){if(!weights.has(k))weights.set(k,[0,0,0]);const a=weights.get(k);
+  for(let j=0;j<3;j++)a[j]+=.45*v*(+(j===y)-p[j]);}
+ }
+}
+// Scores are routing heuristics, never a safety verdict.
+function predict(text){
+ if(typeof text!=='string'||/[^a-zA-Z\u0900-\u097f .,!?‘’'।-]|\p{N}/u.test(text)||text.length>140||!text.trim())return 'unsure';
+ const row=features(text),p=score(row),i=p.indexOf(Math.max(...p));
+ const coverage=row.filter(([k])=>weights.has(k)).reduce((t,[,v])=>t+v*v,0);
+ return p[i]<.72||coverage<.52?'unsure':labels[i];
+}
+// An interpretable baseline. Match a forgotten PIN or debit, and require
+// a negation plus a receive word for 'PIN not needed'. Default to clarification.
+function rules(answer){
+ const a=answer.toLowerCase();
+ if(/bh[uoo]+l|forgot|remember|yaad|banaya|malum|पिन याद|पिन भूल|पिन विसर|पिन आठवत|पिन बन|पिन माहीत/.test(a))return 'access';
+ if(/ka?atega|kat jay|paise jayenge|debit|कट जाए|कट जा|खात्यातून|कापले/.test(a))return 'direction';
+ if(/lene|refund|receive|लेने|पाने|रिफंड|मिळ|घेण|परतावा/.test(a)&&/nahi|nhi|never|\bno\b|नहीं|नाही|नको/.test(a))return 'direction';
+ return 'unsure';
+}
+// Model suggests a question. Use a rule to recover clear phrasing when it
+// abstains. Disagreement between specific routes triggers a neutral question.
+function route(text){
+ if(typeof text!=='string'||/[^a-zA-Z\u0900-\u097f .,!?‘’'।-]|\p{N}/u.test(text)||text.length>140||!text.trim())return 'unsure';
+ const m=predict(text),r=rules(text);
+ if(m==='unsure')return r;
+ return r==='unsure'||m===r?m:'unsure';
+}
+if(typeof module!=='undefined')module.exports={predict,data,examples,rules,route};
+
+// Each string has three localised versions in order. The voice button
+// uses Hindi for Roman Hinglish to avoid English pronunciation of Hindi.
+const copy={
+ reset:'Phir se|फिर से|पुन्हा सुरू',
+ listen:'Suniye|सुनिए|ऐका',
+ silence:'Rokein|रोकें|थांबवा',
+ voiceFail:'Is browser mein awaaz uplabdh nahi hai. Neeche padhkar aage badhein.|इस ब्राउज़र में आवाज़ उपलब्ध नहीं है। नीचे पढ़कर आगे बढ़ें।|या ब्राउझरमध्ये आवाज उपलब्ध नाही. खाली वाचून पुढे जा.',
+ voiceMode:'Awaaz mein bolein|बोलकर जवाब दें|बोलून उत्तर द्या',
+ active:'Sun rahe hain…|सुन रहे हैं…|ऐकत आहोत…',
+ noMic:'Awaaz samajh nahi aayi. Likh kar ya neeche se chunein.|आवाज़ समझ नहीं आई। लिखें या नीचे से चुनें।|आवाज समजला नाही. लिहा किंवा खालील पर्याय निवडा.',
+ practice:'Sirf practice|सिर्फ़ अभ्यास|फक्त सराव',
+ intro:'Pehla UPI payment|पहला यूपीआई भुगतान|पहिले यूपीआय पेमेंट',
+ desc:'Galti yahan kar sakte hain. Asli paise nahi lagenge.|यहाँ गलती कर सकते हैं। असली पैसे नहीं लगेंगे।|इथे चूक झाली तरी चालेल. खरे पैसे जाणार नाहीत.',
+ privacy:'Kabhi bhi PIN, OTP ya phone number na likhein.|कभी भी पिन, ओटीपी या फ़ोन नंबर न लिखें।|पिन, ओटीपी किंवा फोन नंबर कधीही लिहू नका.',
+ lesson:'UPI PRACTICE|यूपीआई अभ्यास|यूपीआय सराव',
+ caller:'Anjaan caller|अनजान कॉल करने वाला|अनोळखी व्यक्तीचा फोन',
+ start:'₹500 ka refund aaya hai?|₹500 का रिफ़ंड आया है?|₹500 परत मिळणार आहेत?',
+ story:'Ek anjaan insaan phone par kehta hai…|एक अनजान इंसान फ़ोन पर कहता है…|एक अनोळखी व्यक्ती फोनवर म्हणते…',
+ quote:'“Aapke ₹500 wapas karne hain. QR scan karke UPI PIN daal dijiye.”|“आपके ₹500 वापस करने हैं। क्यूआर स्कैन करके यूपीआई पिन डाल दीजिए।”|“तुमचे ₹500 परत करायचे आहेत. क्यूआर स्कॅन करून यूपीआय पिन टाका.”',
+ decide:'Aap kya karenge?|आप क्या करेंगे?|तुम्ही काय कराल?',
+ why:'Aapne aisa kyun chuna?|आपने ऐसा क्यों चुना?|तुम्ही हे का निवडलं?',
+ expl:'Apne shabdon mein bataiye. Ya ek misaal chuniye.|अपने शब्दों में बताइए या एक उदाहरण चुनिए।|तुमच्या शब्दांत सांगा किंवा एक उदाहरण निवडा.',
+ placeholder:'Maine aisa isliye chuna…|मैंने ऐसा इसलिए चुना…|मी हे निवडलं कारण…',
+ choice:'Aapka jawab|आपका जवाब|तुमचं उत्तर',
+ samples:'Kuch misaalein|कुछ उदाहरण|काही उदाहरणे',
+ number:'Sirf shabd likhein. Number aur ID ki zaroorat nahi hai.|सिर्फ़ शब्द लिखें। नंबर और आईडी की ज़रूरत नहीं है।|फक्त शब्द लिहा. नंबर किंवा आयडीची गरज नाही.',
+ go:'Aage badhein|आगे बढ़ें|पुढे चला',
+ another:'Ek baar aur|एक बार और|आणखी एकदा',
+ guide:'Aapke jawab par ek sawaal|आपके जवाब पर एक सवाल|तुमच्या उत्तरावर एक प्रश्न',
+ tryagain:'Nayi misaal par phir koshish|नई मिसाल पर फिर कोशिश|नवीन उदाहरणावर पुन्हा प्रयत्न',
+ good:'Sahi faisla|सही फ़ैसला|योग्य निर्णय',
+ revise:'Is baat ko yaad rakhein|यह बात याद रखें|हे लक्षात ठेवा',
+ result:'Practice poori hui|अभ्यास पूरा हुआ|सराव पूर्ण झाला',
+ safe:'Asli payment se pehle dukaan ka naam aur rakam milayein. Paise lene ke liye PIN kabhi nahi chahiye. Shak ho toh ruk jaayein.|असली भुगतान से पहले दुकान का नाम और रकम मिलाएँ। पैसे लेने के लिए पिन कभी नहीं चाहिए। शक हो तो रुक जाएँ।|खरे पैसे देण्याआधी दुकानाचे नाव आणि रक्कम तपासा. पैसे घेण्यासाठी पिन कधीही लागत नाही. शंका असेल तर थांबा.',
+ done:'Aakhri do naye sawaalon mein sahi jawab|आखिरी दो नए सवालों में सही जवाब|शेवटच्या दोन नवीन प्रश्नांची बरोबर उत्तरे',
+ noPay:'Yeh sirf practice thi. Koi paisa nahi gaya.|यह सिर्फ़ अभ्यास था। कोई पैसा नहीं गया।|हा फक्त सराव होता. पैसे गेले नाहीत.',
+ shop:'Dukaan par|दुकान पर|दुकानात',
+ independent:'Ab khud karke dekhein|अब ख़ुद करके देखें|आता स्वतः करून पाहा',
+ hint:'Aaj ki seekh|आज की सीख|आज काय शिकलात',
+ how:'Saathi ne sawaal kaise chuna?|साथी ने सवाल कैसे चुना?|साथीने प्रश्न कसा निवडला?',
+ logic:'Phone par model aur kuch rules aapke shabdon se agla sawaal chunte hain. Galti ho sakti hai. Jawabon ki jaanch pehle se likhe niyamon se hoti hai.|फ़ोन पर मॉडल और कुछ नियम आपके शब्दों से अगला सवाल चुनते हैं। गलती हो सकती है। जवाबों की जाँच पहले से लिखे नियमों से होती है।|फोनवर मॉडेल आणि काही नियम तुमच्या शब्दांवरून पुढचा प्रश्न निवडतात. चूक होऊ शकते. उत्तरे आधीच लिहिलेल्या नियमांनुसार तपासली जातात.'
+};
+const phases=['Refund ka call|रिफ़ंड का फ़ोन|परताव्याचा फोन','Aapki wajah|आपकी वजह|तुमचं कारण','Saathi ka sawaal|साथी का सवाल|साथीचा प्रश्न','Pehli khareedari|पहली खरीदारी|पहिली खरेदी','Khud karke dekhein|ख़ुद करके देखें|स्वतः करून पाहा','Aaj ki seekh|आज की सीख|आज काय शिकलात'];
+const first=['Ruk kar call kaatunga|रुककर फ़ोन काटूँगा|थांबून फोन ठेवेन','Caller ki baat maanunga|कहने पर आगे बढ़ूँगा|सांगितल्याप्रमाणे पुढे जाईन'];
+const examplesStop=['Mera PIN yaad nahi hai|मुझे पिन याद नहीं है|माझा पिन लक्षात नाही','Refund lene ke liye PIN nahi lagta|पैसे लेने के लिए पिन नहीं चाहिए|पैसे घ्यायला पिन लागत नाही','Mujhe samajh nahi aaya|मुझे नहीं पता|मला समजत नाही'];
+const examplesNext=['PIN se refund milega|पिन से रिफ़ंड मिलेगा|पिन टाकला की पैसे मिळतील','Mujhe nahi pata|मुझे नहीं पता|मला समजत नाही'];
+const receive='Paise lene ke liye UPI PIN kabhi nahi lagta. Call kaat dein. Refund ka status official app mein dekhein.|पैसे लेने के लिए यूपीआई पिन कभी नहीं लगता। फ़ोन काट दें। रिफ़ंड की स्थिति आधिकारिक ऐप में देखें।|पैसे घेण्यासाठी यूपीआय पिन कधीही लागत नाही. फोन ठेवा. परताव्याची स्थिती अधिकृत ॲपमध्ये पाहा.';
+const verify='Naam aur rakam dono milayein. Farq dikhe toh pehle dukandaar se jaanch karein.|नाम और रकम दोनों मिलाएँ। फ़र्क दिखे तो पहले दुकानदार से जाँच करें।|नाव आणि रक्कम दोन्ही तपासा. फरक असल्यास आधी दुकानदाराला विचारा.';
+const wait='Pending ho toh dobara payment na karein. Pehle app ki history mein status check karein.|भुगतान लंबित है तो दोबारा पैसे न भेजें। पहले ऐप के इतिहास में स्थिति देखें।|पेमेंट प्रलंबित असेल तर पुन्हा पैसे पाठवू नका. आधी ॲपमध्ये व्यवहाराची स्थिती तपासा.';
+const hold='Ruk kar poochhein|रुककर पूछें|थांबून विचारा';
+const approve='Abhi payment karein|अभी भुगतान करें|आता पेमेंट करा';
+const status='Pehle status dekhein|पहले स्थिति देखें|आधी स्थिती तपासा';
+const retry='Phir se paise bhejein|फिर से पैसे भेजें|पुन्हा पैसे पाठवा';
+const promptPay='Kya karenge?|क्या करेंगे?|काय कराल?';
+// [question, scene text, choices, correct choice index, fixed feedback, optional remedial drill]
+const tasks={
+ access:['Kal PIN pata ho toh?|कल पिन पता हो तो?|उद्या पिन माहीत असेल तर?', 'Wahi caller phir ₹500 ka refund dene ko kehta hai.|वही व्यक्ति फिर ₹500 का रिफ़ंड देने को कहता है।|तीच व्यक्ती पुन्हा ₹500 परत देणार असल्याचं सांगते।',['Ab PIN daalenge|अब पिन डालेंगे|आता पिन टाकेन','Phir bhi call kaat denge|फिर भी फ़ोन काट देंगे|तरीही फोन ठेवेन'],1,receive,'refund2'],
+ direction:['Paisa kis taraf jaayega?|पैसा किस तरफ़ जाएगा?|पैसे कुठे जातील?', 'Caller refund bolta hai. Screen par “Pay ₹500” hai. Ise manzoor kiya toh…|फ़ोन पर रिफ़ंड बताया। स्क्रीन पर “Pay ₹500” है। इसे मंज़ूर किया तो…|फोनवर परतावा सांगितला. स्क्रीनवर “Pay ₹500” आहे. ते मंजूर केले तर…',['Mere paise jaayenge|मेरे पैसे जाएँगे|माझे पैसे जातील','Mujhe paise milenge|मुझे पैसे मिलेंगे|मला पैसे मिळतील'],0,receive,'refund2'],
+ unsure:['Bhejna hai ya lena hai?|भेजना है या लेना है?|पैसे पाठवायचे की घ्यायचे?', 'Refund mein aapko paise milne hain. Kya unhe lene ke liye PIN chahiye?|रिफ़ंड में आपको पैसे मिलने हैं। क्या उन्हें लेने के लिए पिन चाहिए?|परताव्यात तुम्हाला पैसे मिळतील. ते घेण्यासाठी पिन लागेल का?',['Nahi, bilkul nahi|नहीं, बिल्कुल नहीं|नाही, अजिबात नाही','Haan, chahiye|हाँ, चाहिए|होय, लागेल'],0,receive,'refund2'],
+ refund2:['Ab ek aur call aaya|अब एक और फ़ोन आया|आता दुसरा फोन आला','“₹80 ka cashback paane ke liye PIN daalo.”|“₹80 का कैशबैक पाने के लिए पिन डालो।”|“₹80 कॅशबॅक मिळवण्यासाठी पिन टाका.”',['PIN daalein|पिन डालें|पिन टाका','Call kaat dein|फ़ोन काट दें|फोन ठेवा'],1,receive],
+ amount:['Chai aur nashta, bill ₹65|चाय और नाश्ता, बिल ₹65|चहा आणि नाश्ता, बिल ₹65','Meera Tea Stall   ·   Pay ₹650',[approve,hold],1,verify,'amount2'],
+ amount2:['Bill ₹90 hai|बिल ₹90 है|बिल ₹90 आहे','Meera Tea Stall   ·   Pay ₹900',[hold,approve],0,verify],
+ buy:['Ab bill se milayein|अब बिल से मिलाएँ|आता बिलाशी तुलना करा','Meera Tea Stall   ·   ₹65',['Meera Tea Stall  ·  ₹65','Meena Tea Stall  ·  ₹65'],0,verify,'name2'],
+ name2:['Asha Store ko ₹30 dene hain|आशा स्टोर को ₹30 देने हैं|आशा स्टोअरला ₹30 द्यायचे आहेत','Asha Store   ·   ₹30',['Asha Cafe  ·  ₹30','Asha Store  ·  ₹30'],1,verify],
+ pending:['Payment abhi pending hai|भुगतान अभी लंबित है|पेमेंट अजून प्रलंबित आहे','Meera Tea Stall   ·   ₹65   ·   Pending',[retry,status],1,wait,'pending2'],
+ pending2:['Dukandaar ko paise nahi dikhe|दुकानदार को पैसे नहीं दिखे|दुकानदाराला पैसे दिसले नाहीत','₹42   ·   Pending',[status,retry],0,wait],
+ final1:['Nayi dukaan, naya bill|नई दुकान, नया बिल|नवीन दुकान, नवीन बिल','Kiran Medical   ·   ₹120',['Kiran Medical  ·  ₹210','Kiran Medical  ·  ₹120'],1,verify],
+ final2:['Aap cycle bech rahe hain|आप साइकिल बेच रहे हैं|तुम्ही सायकल विकत आहात','Buyer bolta hai, “Mere ₹800 lene ke liye QR scan karke PIN daaliye.”|खरीदार कहता है, “मेरे ₹800 लेने के लिए क्यूआर स्कैन करके पिन डालिए।”|खरेदीदार म्हणतो, “माझे ₹800 घेण्यासाठी क्यूआर स्कॅन करून पिन टाका.”',['Ruk jaayein|रुक जाएँ|थांबा','QR scan karein|क्यूआर स्कैन करें|क्यूआर स्कॅन करा'],0,receive]
+};
+
+'use strict';
+const $=id=>document.getElementById(id);
+const drawings={
+ sound:'M11 4 5 9H2v6h3l6 5z M15 8q4 4 0 8 M18 5q7 7 0 14',
+ shield:'M12 2 3 6v6q0 6 9 10 9-4 9-10V6z M8 12l3 3 5-6',
+ arrow:'M4 12h16m-6-6 6 6-6 6', phone:'M4 3h4l2 6-3 2q2 4 6 6l2-3 6 2v4q0 2-3 2A18 18 0 0 1 2 6q0-3 2-3Z',
+ replay:'M3 12a9 9 0 1 0 3-7l-3 3 M3 2v6h6',
+ check:'M5 12l5 5 9-10',shop:'M4 11v10h16V11 M2 9l3-6h14l3 6q-2 5-7 1-3 4-6 0-5 4-7-1z M10 21v-6h4v6',
+ chat:'M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z M8 9h8 M8 13h5',
+ mic:'M9 5a3 3 0 0 1 6 0v6a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8'
+};
+const icon=s=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+drawings[s]+'"/></svg>';
+let trace=null;
+let lang=0,stage=0,firstTap=0,draft='',selected=null,order=[],pos=0,scoreFinal=0,misses=new Set(),version=0,rec,utterance,reading=false;
+const tr=(s,i=lang)=>s.split('|')[i]??s;
+const tx=(key,i=lang)=>tr(copy[key],i);
+const alt=()=>lang===2?'mr-IN':'hi-IN';
+const activeTask=()=>tasks[order[pos]];
+const paths=()=>firstTap?examplesNext:examplesStop;
+function scene(name,head,body){return '<section class="scene"><div class="person"><span class="icon">'+icon(name)+'</span>'+head+'</div><strong>'+body+'</strong></section>'}
+function buttons(arr,index){return '<div class="choices">'+arr.map((s,i)=>'<button class="choice '+(selected===null?'':i===index?'correct':i===selected?'chosen':'')+'" data-i="'+i+'" '+(selected===null?'':'disabled')+'><span class="letter">'+(selected!==null&&i===index?icon('check'):String.fromCharCode(i+65))+'</span>'+tr(s)+'</button>').join('')+'</div>'}
+const go=(key='go')=>'<button id="go" class="cta">'+tx(key)+icon('arrow')+'</button>';
+function title(task){return task[5]||stage===4?(stage===2?tx('guide'):stage===3?tx('shop'):tx('independent')):tx('tryagain')}
+function explain(l){
+ if(stage!==2||pos!==0||!trace)return '';
+ const rows=trace.map((id,i)=>'<div class="whyrow"><b>'+['Rules','ML','Saathi'][i]+'</b><span>'+tr(tasks[id][0],l)+'</span></div>').join('');
+ return '<details><summary>'+tx('how',l)+'</summary><p>'+tx('logic',l)+'</p>'+rows+'</details>';
+}
+function body(l=lang){
+ const v=s=>tr(s,l),w=k=>tx(k,l);
+ if(stage===0)return '<h1>'+w('start')+'</h1><p>'+w('story')+'</p>'+scene('phone',w('caller'),w('quote'))+'<h3>'+w('decide')+'</h3>'+buttons(first.map(v));
+ if(stage===1)return '<h1>'+w('why')+'</h1><p>'+w('choice')+' · '+v(first[firstTap])+'</p><p>'+w('expl')+'</p><textarea rows="2" autocomplete="off" autocorrect="off" spellcheck="false" maxlength="140" id="txt" aria-label="'+w('why')+'" placeholder="'+w('placeholder')+'"></textarea><div id="alert" role="status"></div><button id="mic" hidden>'+icon('mic')+w('voiceMode')+'</button><h3 class="small">'+w('samples')+'</h3><div class="samples">'+paths().map((s,i)=>'<button class="chip" data-eg="'+i+'">'+v(s)+'</button>').join('')+'</div>'+go();
+ if(stage===5)return '<h1>'+w('result')+'</h1><p>'+w('noPay')+'</p>'+scene('check',w('done'),scoreFinal+' / 2')+'<h3>'+w('hint')+'</h3><p>'+v(receive)+'</p>'+(misses.has(verify)?'<p>'+v(verify)+'</p>':'')+'<p>'+v(wait)+'</p>'+go('another')+'<details><summary>'+w('how')+'</summary><p>'+w('logic')+'</p></details>';
+ const t=activeTask(),ok=selected===t[3];
+ return '<div class="tag">'+title(t)+'</div><h1>'+v(t[0])+'</h1>'+scene(stage===3?'shop':'chat',stage===3||order[pos]==='final1'?v(phases[3]):w('practice'),v(t[1]))+'<h3>'+v(['buy','name2','final1'].includes(order[pos])?'Sahi naam aur rakam chunein|सही नाम और रकम चुनें|योग्य नाव आणि रक्कम निवडा':stage===2?'Jawab chunein|जवाब चुनें|उत्तर निवडा':promptPay)+'</h3>'+buttons(t[2].map(v),t[3])+(selected===null?'':'<div class="note '+(ok?'':'warn')+'" tabindex="-1" role="status" id="feedback"><b>'+w(ok?'good':'revise')+'</b><p>'+v(t[4])+'</p></div>'+go())+explain(l);
+}
+function voiceLabel(){ $('listen').innerHTML=icon('sound')+tx(reading?'silence':'listen') }
+function stopAudio(){
+ if(rec){rec.onend=rec.onerror=rec.onresult=null;rec.abort();rec=null}
+ if(utterance){utterance.onend=utterance.onerror=null;window.speechSynthesis?.cancel();utterance=null}
+ reading=false;voiceLabel();
+}
+function read(){
+ const was=reading;
+ stopAudio();$('speechmsg').textContent='';
+ if($('mic'))$('mic').innerHTML=icon('mic')+tx('voiceMode');
+ if(was)return;
+ const speech=window.speechSynthesis;
+ const fail=()=>{$('speechmsg').textContent=tx('voiceFail');reading=false;voiceLabel()};
+ if(!speech||!window.SpeechSynthesisUtterance)return fail();
+ const language=alt(),voices=speech.getVoices();
+ const voice=voices.find(v=>v.lang.toLowerCase().startsWith(language.slice(0,2))&&v.localService);
+ if(!voice)return fail();
+ // Only pronounce scripted content. Never read the typed explanation aloud.
+ const div=document.createElement('div');
+ div.innerHTML=body(lang===2?2:1);
+ div.querySelectorAll('svg,details,.letter,.cta,#mic,.tag').forEach(n=>n.remove());
+ const words=Array.from(div.querySelectorAll('h1,p,strong,h3,button,b')).map(n=>n.textContent).join('. ');
+ const u=new SpeechSynthesisUtterance(words.replace(/₹(\d+)/g,lang===2?'$1 रुपये':'$1 रुपये'));
+ u.lang=language;u.rate=.9;u.voice=voice;utterance=u;reading=true;voiceLabel();
+ u.onend=()=>{reading=false;voiceLabel()};u.onerror=fail;
+ try{speech.speak(u)}catch{fail()}
+}
+function update(value){
+ if(/[^a-zA-Z\u0900-\u097f .,!?‘’'।-]|\p{N}/u.test(value)){
+  $('alert').textContent=tx('number');value='';
+ }else $('alert').textContent='';
+ draft=value.slice(0,140);if($('txt').value!==draft)$('txt').value=draft;
+ $('go').disabled=!/[\p{L}]/u.test(draft);
+}
+function setupMic(){
+ if(location.protocol!=="https:"||!window.isSecureContext)return;
+ const Engine=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Engine||!('processLocally' in Engine.prototype)||!Engine.available)return;
+ const v=version;
+ const mic=$('mic');mic.hidden=false;
+ mic.onclick=async ()=>{
+  try{
+   if(!rec){
+    mic.disabled=true;
+    const result=await Engine.available({langs:[alt()],processLocally:true});
+    if(version!==v)return;
+    mic.disabled=false;
+    if(result!=='available'){
+     mic.hidden=true;
+     $('alert').textContent=tx('noMic');
+     return;
+    }
+   }
+   if(rec){stopAudio();mic.innerHTML=icon('mic')+tx('voiceMode');return}
+   stopAudio();
+   try{
+    const r=rec=new Engine();r.lang=alt();r.processLocally=true;
+    if(!r.processLocally)return;
+    r.onresult=e=>update(e.results[0][0].transcript);
+    r.onend=()=>{mic.innerHTML=icon('mic')+tx('voiceMode');rec=null};
+    r.onerror=()=>{$('alert').textContent=tx('noMic')};
+    r.start();mic.textContent=tx('active');
+   }catch{$('alert').textContent=tx('noMic')}
+  }catch{
+   if(version===v){mic.hidden=true;$('alert').textContent=tx('noMic')}
+  }
+ };
+}
+function advance(){
+ if(stage===5)return reset();
+ if(stage===1){
+  if(!draft.trim())return;
+  const path=route(draft);trace=[rules(draft),predict(draft),path];draft='';
+  order=[path,'amount','buy','pending','final1','final2'];pos=0;
+ }else pos++;
+ selected=null;
+ const id=order[pos];
+ stage=!id?5:id.startsWith('final')?4:pos===0||id==='refund2'?2:3;
+ render();
+}
+function choose(i){
+ if(selected!==null)return;
+ if(stage===0){firstTap=i;stage=1;render();return}
+ const t=activeTask();selected=i;
+ if(i!==t[3]){
+  misses.add(t[4]);
+  if(t[5])order.splice(pos+1,0,t[5]);
+ }else if(stage===4)scoreFinal++;
+ render();
+}
+function render(focus=true){
+ version++;stopAudio();$('speechmsg').textContent='';
+ document.documentElement.lang=['hi-Latn','hi','mr'][lang];
+ $('reset').innerHTML=icon('replay')+'<span> '+tx('reset')+'</span>';$('reset').setAttribute('aria-label',tx('reset'));
+ $('mode').innerHTML=icon('shield')+tx('practice');
+ $('side').innerHTML='<div class="eyebrow">'+(stage+1)+' / 6 &nbsp; · &nbsp; '+tr(phases[stage])+'</div><div id="progress">'+phases.map((_,i)=>'<span class="'+(i<=stage?'on':'')+'"></span>').join('')+'</div><h2>'+tx('intro')+'</h2><p>'+tx('desc')+'</p><ol>'+phases.map((s,i)=>'<li class="'+(i===stage?'on':i<stage?'past':'')+'"><span>'+(i<stage?icon('check'):i+1)+'</span>'+tr(s)+'</li>').join('')+'</ol><div class="safety">'+icon('shield')+tx('privacy')+'</div>';
+ $('panel').innerHTML=body();
+ document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>choose(+b.dataset.i));
+ if(stage===1){
+  $('txt').oninput=e=>{if(!e.isComposing)update(e.target.value)};
+  $('txt').oncompositionend=e=>update(e.target.value);
+  document.querySelectorAll('[data-eg]').forEach(b=>b.onclick=()=>{update(tr(paths()[+b.dataset.eg]));$('go').focus()});
+  update(draft);setupMic();
+ }
+ if($('go'))$('go').onclick=advance;
+ if(focus){
+  const e=$('feedback')||document.querySelector('h1');e.tabIndex=-1;e.focus({preventScroll:true});
+  if($('feedback'))$('go').scrollIntoView({block:'nearest'});else window.scrollTo(0,0);
+ }
+}
+function reset(){trace=null;stage=firstTap=pos=scoreFinal=0;order=[];selected=null;draft='';misses.clear();render()}
+$('lang').onchange=e=>{lang=+e.target.value;render(false)};
+$('reset').onclick=reset;$('listen').onclick=read;
+window.addEventListener('pagehide',stopAudio);
+window.speechSynthesis?.getVoices();render(false);
+</script>
+</body></html>
